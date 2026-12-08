@@ -4,6 +4,8 @@ on:
   push:
     branches: ["**"]
     tags: ["v*"]
+    # the image doesn't change for docs, template, icon or test edits
+    paths-ignore: ["unraid/**", "**.md", "docker-compose.example.yml", "test/**"]
   # weekly rebuild so :latest picks up security fixes in the python:3.13-slim base image
   schedule:
     - cron: "41 5 * * 2"

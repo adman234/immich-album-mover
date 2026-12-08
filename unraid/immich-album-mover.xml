@@ -17,7 +17,7 @@ Starts in dry run: the log shows what it would remove. Set DRY_RUN to false when
   <Category>MediaApp:Photos Tools:</Category>
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/adman234/immich-album-mover/main/unraid/immich-album-mover.xml</TemplateURL>
-  <Icon>https://raw.githubusercontent.com/immich-app/immich/main/design/immich-logo.svg</Icon>
+  <Icon>https://raw.githubusercontent.com/adman234/immich-album-mover/main/unraid/icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <CPUset/>
