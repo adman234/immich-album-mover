@@ -1,0 +1,52 @@
+# Throwaway Immich for testing the album mover. Nothing is published or mounted.
+name: claude-test-albummover
+
+services:
+  db:
+    container_name: claude-test-albummover-db
+    image: ghcr.io/immich-app/postgres:16-vectorchord0.3.0-pgvectors0.3.0
+    environment:
+      POSTGRES_PASSWORD: testpass
+      POSTGRES_USER: postgres
+      POSTGRES_DB: immich
+      POSTGRES_INITDB_ARGS: --data-checksums
+    cpu_shares: 256
+    mem_limit: 1g
+
+  redis:
+    container_name: claude-test-albummover-redis
+    image: redis:8.10
+    cpu_shares: 256
+    mem_limit: 256m
+
+  server:
+    container_name: claude-test-albummover-server
+    image: ghcr.io/immich-app/immich-server:release
+    environment:
+      DB_HOSTNAME: db
+      DB_USERNAME: postgres
+      DB_PASSWORD: testpass
+      DB_DATABASE_NAME: immich
+      REDIS_HOSTNAME: redis
+      IMMICH_MACHINE_LEARNING_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    cpu_shares: 256
+    mem_limit: 3g
+
+  tester:
+    container_name: claude-test-albummover-tester
+    image: claude-test/albummover
+    entrypoint: ["sleep", "infinity"]
+    environment:
+      IMMICH_URL: http://server:2283
+      DB_HOSTNAME: db
+      DB_USERNAME: postgres
+      DB_PASSWORD: testpass
+      DB_DATABASE_NAME: immich
+      STATE_FILE: /tmp/state.json
+    cpu_shares: 256
+    mem_limit: 256m

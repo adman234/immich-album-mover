@@ -1,0 +1,17 @@
+# Add this next to your Immich compose file, or use it as a template.
+services:
+  immich-album-mover:
+    container_name: immich-album-mover
+    image: ghcr.io/adman234/immich-album-mover:latest
+    restart: unless-stopped
+    environment:
+      IMMICH_URL: http://immich-server:2283
+      IMMICH_API_KEY: ${ALBUM_MOVER_API_KEY}   # permissions: user.read, albumAsset.delete
+      DB_HOSTNAME: database
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_DATABASE_NAME: ${DB_DATABASE_NAME}
+      IGNORE_ALBUMS: "Best of"
+      DRY_RUN: "true"                          # set to "false" once the log looks right
+    volumes:
+      - ./album-mover:/data

@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>immich-album-mover</Name>
+  <Repository>ghcr.io/adman234/immich-album-mover:latest</Repository>
+  <Registry>https://github.com/adman234/immich-album-mover/pkgs/container/immich-album-mover</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/adman234/immich-album-mover/issues</Support>
+  <Project>https://github.com/adman234/immich-album-mover</Project>
+  <Overview>Keeps each Immich photo in only the album it was put into most recently. The Immich phone app only ever adds photos to synced albums, so a photo moved on the phone from Camera to Dogs to Docs ends up in all three. This removes it from Camera and Dogs. Photos are never deleted, only removed from albums.&#xD;
+&#xD;
+Set Network Type to the same Docker network as your Immich containers. Create an Immich API key with only user.read and albumAsset.delete. Use the same database settings as your Immich server (it reads the database read-only).&#xD;
+&#xD;
+Starts in dry run: the log shows what it would remove. Set DRY_RUN to false when it looks right.</Overview>
+  <Category>MediaApp:Photos Tools:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/adman234/immich-album-mover/main/unraid/immich-album-mover.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/immich-app/immich/main/design/immich-logo.svg</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>A running Immich server, and this container on the same Docker network as Immich.</Requires>
+  <Config Name="Immich URL" Target="IMMICH_URL" Default="http://immich-server:2283" Mode="" Description="Immich server as seen from this container: http://(Immich server container name):2283" Type="Variable" Display="always" Required="true" Mask="false">http://immich-server:2283</Config>
+  <Config Name="Immich API key" Target="IMMICH_API_KEY" Default="" Mode="" Description="Immich, Account settings, API keys, New API key. Permissions: user.read and albumAsset.delete. Works on the albums of the key's user." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Database host" Target="DB_HOSTNAME" Default="immich-postgres" Mode="" Description="Container name of Immich's database (same as DB_HOSTNAME of the Immich server)." Type="Variable" Display="always" Required="true" Mask="false">immich-postgres</Config>
+  <Config Name="Database user" Target="DB_USERNAME" Default="postgres" Mode="" Description="Same as DB_USERNAME of the Immich server." Type="Variable" Display="always" Required="true" Mask="false">postgres</Config>
+  <Config Name="Database password" Target="DB_PASSWORD" Default="" Mode="" Description="Same as DB_PASSWORD of the Immich server. Only used to read." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Database name" Target="DB_DATABASE_NAME" Default="immich" Mode="" Description="Same as DB_DATABASE_NAME of the Immich server." Type="Variable" Display="always" Required="true" Mask="false">immich</Config>
+  <Config Name="Dry run" Target="DRY_RUN" Default="true" Mode="" Description="true: only log what would be removed. false: remove photos from older albums." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="Ignored albums" Target="IGNORE_ALBUMS" Default="" Mode="" Description="Comma-separated album names that are never changed and don't count, e.g. Best of,Favorites" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Only these albums" Target="ONLY_ALBUMS" Default="" Mode="" Description="Comma-separated album names. If set, only these albums are managed (e.g. the ones that match your phone folders)." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Skip shared albums" Target="SKIP_SHARED_ALBUMS" Default="true" Mode="" Description="Leave albums you shared with other people alone. Albums others own are always left alone." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Check interval" Target="INTERVAL_SECONDS" Default="15" Mode="" Description="Seconds between checks. Each check is one small database query." Type="Variable" Display="advanced" Required="false" Mask="false">15</Config>
+  <Config Name="Safety limit" Target="MAX_REMOVALS_PER_RUN" Default="200" Mode="" Description="If one check would remove more photos than this from albums, nothing is changed and the plan is logged." Type="Variable" Display="advanced" Required="false" Mask="false">200</Config>
+  <Config Name="Bounce window (hours)" Target="BOUNCE_WINDOW_HOURS" Default="48" Mode="" Description="A photo that has to be removed from the same album twice in this time is left alone (a copy is still in that folder on the phone)." Type="Variable" Display="advanced" Required="false" Mask="false">48</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/immich-album-mover" Mode="rw" Description="Remembers recent removals (a small JSON file)." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/immich-album-mover</Config>
+</Container>
